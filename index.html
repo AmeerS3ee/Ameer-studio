@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d1a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>AMEER STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1a;--panel:#121a2b;--line:#26334b;--muted:#9ba9c2;--accent:#7c5cff;--cyan:#35d5d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20204b 0,transparent 40%),var(--bg);color:#f4f6ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:25px 20px 18px;border-bottom:1px solid var(--line)}.brand{font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:800}.logo{font-size:30px;font-weight:900;margin:7px 0 2px}.sub{color:var(--muted);font-size:13px}
+main{padding:18px 16px 100px;max-width:760px;margin:auto}.welcome{padding:18px;border:1px solid #3b3a70;background:linear-gradient(135deg,#201c48,#121a2b);border-radius:20px;margin-bottom:20px}.welcome h2{margin:0 0 7px;font-size:19px}.welcome p{margin:0;color:#c0c9dc;font-size:13px;line-height:1.7}
+h3{font-size:16px;margin:22px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px 14px;min-height:116px;text-align:right;color:inherit;cursor:pointer}.tile:active{transform:scale(.98)}.ico{font-size:25px}.tile b{display:block;margin:8px 0 3px;font-size:14px}.tile small{color:var(--muted);font-size:11px;line-height:1.5}.tile.feature{border-color:#5545a5;background:linear-gradient(145deg,#211d4c,#121a2b)}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:16px}.panel.active{display:block}.panel h2{margin:0 0 8px;font-size:19px}.panel p{color:#bdc8dc;font-size:13px;line-height:1.7}.field{width:100%;background:#0b1221;border:1px solid var(--line);border-radius:12px;color:white;padding:12px;font:inherit;margin:7px 0}.btn{background:var(--accent);border:0;color:white;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer}.btn.secondary{background:#26334b}.note{border-right:3px solid var(--cyan);padding:9px 12px;background:#0d1725;border-radius:8px;color:#c6d4e7;font-size:12px;line-height:1.7;margin-top:12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b1020ed;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;backdrop-filter:blur(12px)}footer button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px}footer button strong{display:block;font-size:18px;margin-bottom:2px;color:#fff}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">AMEER'S CREATIVE WORKSPACE</div><div class="logo">AMEER STUDIO</div><div class="sub">استوديو أمير للإبداع الشامل</div></header>
+<main>
+<section class="welcome"><h2>أهلاً بك في OMNIX 👋</h2><p>ابدأ مشروعك من مكان واحد. هذه النسخة هي الواجهة الأولية؛ سنضيف الأدوات الفعلية تدريجياً، مع توضيح ما يعمل مجاناً وما يحتاج اتصالاً بالإنترنت.</p></section>
+<h3>مساحة الإبداع</h3>
+<div class="grid">
+<button class="tile feature" onclick="openPanel('apps')"><span class="ico">📱</span><b>إنشاء التطبيقات</b><small>خطط وصمّم تطبيقك</small></button>
+<button class="tile" onclick="openPanel('web')"><span class="ico">🌐</span><b>إنشاء المواقع</b><small>أفكار وصفحات ويب</small></button>
+<button class="tile" onclick="openPanel('games')"><span class="ico">🎮</span><b>صناعة الألعاب</b><small>ابدأ فكرة لعبتك</small></button>
+<button class="tile feature" onclick="openPanel('video')"><span class="ico">🎬</span><b>استوديو الفيديو</b><small>تخطيط الفيديو ومراحله</small></button>
+<button class="tile" onclick="openPanel('images')"><span class="ico">🎨</span><b>استوديو الصور</b><small>أفكار وتصاميم</small></button>
+<button class="tile" onclick="openPanel('assistant')"><span class="ico">🤖</span><b>المساعد الذكي</b><small>اكتب طلبك وملاحظاتك</small></button>
+</div>
+<section id="apps" class="panel"><h2>📱 إنشاء التطبيقات</h2><p>اكتب فكرة التطبيق ومتطلباته حتى نجهّز خطة البناء.</p><textarea class="field" rows="4" placeholder="مثال: تطبيق لتنظيم المهام مع صفحة تسجيل دخول..."></textarea><button class="btn" onclick="saveIdea('فكرة تطبيق',this)">حفظ الفكرة على الجهاز</button></section>
+<section id="web" class="panel"><h2>🌐 إنشاء المواقع</h2><p>دوّن وصف الموقع والصفحات التي تريدها.</p><textarea class="field" rows="4" placeholder="مثال: موقع شخصي فيه الرئيسية والأعمال والتواصل..."></textarea><button class="btn" onclick="saveIdea('فكرة موقع',this)">حفظ الفكرة على الجهاز</button></section>
+<section id="games" class="panel"><h2>🎮 صناعة الألعاب</h2><p>ابدأ بتحديد نوع اللعبة وطريقة اللعب والشخصيات.</p><textarea class="field" rows="4" placeholder="مثال: لعبة مغامرات ثنائية الأبعاد..."></textarea><button class="btn" onclick="saveIdea('فكرة لعبة',this)">حفظ الفكرة على الجهاز</button></section>
+<section id="video" class="panel"><h2>🎬 استوديو الفيديو</h2><p>جهّز وصف الفيديو والمشهد والأسلوب المطلوب.</p><textarea class="field" rows="4" placeholder="اكتب وصف الفيديو الذي تريد صنعه..."></textarea><button class="btn" onclick="saveIdea('فكرة فيديو',this)">حفظ الفكرة على الجهاز</button><div class="note">تنبيه: توليد الفيديو بالذكاء الاصطناعي يحتاج نموذجاً أو خدمة توليد فعلية. هذه الواجهة لا تدّعي توليد فيديو بعد، ولن نضيف خدمة مدفوعة أو محدودة على أنها مجانية بلا حدود.</div></section>
+<section id="images" class="panel"><h2>🎨 استوديو الصور</h2><p>اكتب وصف الصورة أو التصميم الذي تريد تنفيذه.</p><textarea class="field" rows="4" placeholder="مثال: شعار تقني مستقبلي باللون البنفسجي..."></textarea><button class="btn" onclick="saveIdea('فكرة صورة',this)">حفظ الفكرة على الجهاز</button></section>
+<section id="assistant" class="panel"><h2>🤖 مساحة المساعد</h2><p>اكتب سؤالك أو المهمة التي تريد العمل عليها. حالياً هذه مساحة لتجميع الطلبات وليست نموذج ذكاء اصطناعي مستقلاً.</p><textarea class="field" rows="4" placeholder="اكتب طلبك هنا..."></textarea><button class="btn" onclick="saveIdea('طلب للمساعد',this)">حفظ الطلب على الجهاز</button></section>
+<section class="panel active" id="saved"><h2>📂 مشاريعي المحفوظة</h2><div id="items"><p>ما في أفكار محفوظة لسه. افتح أي قسم واحفظ فكرتك.</p></div><button class="btn secondary" onclick="clearIdeas()">مسح الأفكار المحفوظة</button></section>
+</main>
+<footer><button onclick="showHome()"><strong>⌂</strong>الرئيسية</button><button onclick="document.getElementById('saved').scrollIntoView({behavior:'smooth'})"><strong>▤</strong>مشاريعي</button></footer>
+<script>
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'})}
+function showHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('saved').classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function getIdeas(){try{return JSON.parse(localStorage.getItem('omnixIdeas')||'[]')}catch(e){return []}}
+function saveIdea(type,button){let area=button.parentElement.querySelector('textarea');let value=area.value.trim();if(!value){alert('اكتب فكرتك أولاً');return}let ideas=getIdeas();ideas.unshift({type,value,date:new Date().toLocaleString('ar')});localStorage.setItem('omnixIdeas',JSON.stringify(ideas));area.value='';renderIdeas();alert('انحفظت الفكرة على جهازك');}
+function renderIdeas(){let box=document.getElementById('items'),ideas=getIdeas();box.innerHTML=ideas.length?ideas.map(x=>`<div class="note"><b>${escapeHtml(x.type)}</b><br>${escapeHtml(x.value)}<br><small>${escapeHtml(x.date)}</small></div>`).join(''):'<p>ما في أفكار محفوظة لسه. افتح أي قسم واحفظ فكرتك.</p>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clearIdeas(){if(confirm('تمسح كل الأفكار المحفوظة؟')){localStorage.removeItem('omnixIdeas');renderIdeas()}}
+renderIdeas();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
+</script>
+</body></html>
